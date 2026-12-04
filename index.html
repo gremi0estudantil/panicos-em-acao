@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170526">
+<title>Pânicos em Ação | Grêmio Estudantil</title>
+<meta name="description" content="Grêmio Estudantil Pânicos em Ação — Escola Estadual Júlio Prestes de Albuquerque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#10051d; --purple:#35105b; --purple2:#4a1674; --purple3:#6730a0;
+  --lilac:#e4baff; --light:#f0d7ff; --muted:#c9a9df; --panel:rgba(65,17,96,.78);
+  --deep:rgba(28,5,47,.88); --stroke:rgba(224,184,255,.82);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0; color:var(--light); font-family:"Barlow Condensed",sans-serif;
+  background:
+    radial-gradient(ellipse at 100% 5%,rgba(106,28,154,.48),transparent 34%),
+    radial-gradient(ellipse at 0% 48%,rgba(70,17,120,.55),transparent 40%),
+    radial-gradient(ellipse at 100% 100%,rgba(82,20,139,.65),transparent 38%),
+    linear-gradient(125deg,#09030f 0%,#1b062d 48%,#25083c 100%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.13; z-index:-1;
+  background:radial-gradient(ellipse at 18% 25%,transparent 0 30%,#000 68%),radial-gradient(ellipse at 80% 80%,transparent 0 24%,#000 70%);
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.site-header{
+  min-height:78px; padding:18px 4.5%; display:flex; align-items:center; justify-content:space-between;
+  gap:24px; position:sticky; top:0; z-index:20; background:rgba(14,4,25,.78); backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:24px;white-space:nowrap}
+.brand strong{font-size:clamp(17px,2vw,24px);font-weight:800;letter-spacing:.2px}
+.brand span{font-size:clamp(14px,1.6vw,20px);font-weight:300;color:#d9b9f0}
+.nav{display:flex;gap:clamp(12px,2vw,26px);align-items:center}
+.nav a{font-size:clamp(15px,1.65vw,21px);font-weight:300;color:#d8c0e7;padding:4px 6px;white-space:nowrap}
+.nav a:hover,.nav a.active{background:rgba(111,42,163,.45)}
+.menu-toggle{display:none;background:none;border:1px solid #a66bd0;color:var(--light);border-radius:8px;padding:7px 12px;font-size:20px}
+section{width:min(1440px,100%);margin:0 auto;min-height:690px;padding:72px 5.5%;position:relative}
+.eyebrow{display:inline-block;background:rgba(74,18,111,.86);padding:10px 16px;font-size:clamp(17px,2vw,24px);font-weight:300;letter-spacing:.2px}
+.display-title{font-weight:800;line-height:.83;letter-spacing:-1.8px;text-transform:uppercase;margin:0;color:var(--lilac);overflow:visible}
+.display-title .soft{color:#a879c8}
+.hero{min-height:calc(100vh - 78px);display:grid;grid-template-columns:1.35fr .75fr;align-items:center;gap:4%;padding-top:50px;padding-bottom:70px}
+.hero-title{font-size:clamp(66px,12vw,166px);line-height:1.05;letter-spacing:-.045em;max-width:100%;overflow-wrap:normal;padding:0 .02em; box-sizing:border-box; overflow:visible; background:linear-gradient(90deg,#f0d5ff 0%,#c98bea 30%,#9b50cf 65%,#e5b5ff 100%);-webkit-background-clip:text; background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-title .line-two{display:block;text-align:right;white-space:nowrap}
+.handle{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(14px,1.8vw,21px);margin:12px 0 0 26%}
+.hero-copy{align-self:end;max-width:360px;margin:0 0 5% auto;font-size:clamp(19px,2vw,25px);line-height:1.28;color:#e0c9ef;border-left:3px solid #C58AE8;padding-left:16px;}
+.intro{display:grid;grid-template-columns:.95fr 1.05fr;gap:5%;align-items:center;min-height:700px}
+.intro-art{position:relative;min-height:520px;display:flex;align-items:center}
+.intro-art:before{content:"";position:absolute;inset:12% 4% 5% 0;background:rgba(81,25,127,.55);border-radius:0 4px 4px 0}
+.intro-giant{position:relative;font-family:Montserrat,sans-serif;font-size:clamp(110px,19vw,270px);font-weight:800;line-height:.76;letter-spacing:-.1em;color:rgba(192,142,224,.30);overflow-wrap:anywhere}
+.intro-giant span{display:block}
+.intro-card{background:rgba(62,13,91,.78);border-radius:18px;padding:30px 30px 28px;max-width:620px;justify-self:end}
+.intro-card h2{font-size:clamp(46px,6vw,76px);line-height:.82;margin:0 0 28px;font-weight:800;letter-spacing:-1px}
+.intro-card p{font-size:clamp(18px,1.8vw,23px);line-height:1.28;margin:0 0 10px}
+.intro-card p:last-child{font-weight:700;margin-bottom:0}
+.team{min-height:760px;padding-top:85px}
+.team-heading{font-size:clamp(72px,12vw,150px);line-height:.8;margin:0 0 55px;max-width:600px;background:linear-gradient(90deg,#e5baff,#9d6dbf);color:transparent;background-clip:text;position:relative}
+.team-heading:before{content:"";position:absolute;z-index:-1;left:3%;top:8%;width:76%;height:105%;background:rgba(78,19,121,.72);border-radius:12px}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.team-card{background:rgba(69,20,105,.78);border:2px solid transparent;border-radius:18px;padding:17px 14px;min-height:118px}
+.team-card:nth-child(even){border-color:var(--stroke);background:rgba(32,8,51,.74)}
+.team-card h3{font-size:clamp(17px,1.9vw,23px);line-height:1.05;margin:0 0 10px;text-align:center;font-weight:800}
+.team-card p{font-size:clamp(17px,1.7vw,21px);line-height:1.35;margin:2px 0;color:#e0c7f1;text-align:center}
+.form-section{min-height:760px;display:grid;grid-template-columns:1.15fr .85fr;gap:5%;align-items:center}
+.form-intro h2{font-size:clamp(58px,9vw,120px);line-height:.82;margin:0 0 26px;letter-spacing:-2px}
+.form-intro p{font-size:clamp(19px,2vw,25px);line-height:1.23;max-width:650px;margin:0}
+.form-panel{background:rgba(67,17,101,.8);border-radius:22px;padding:22px;min-width:0}
+.form-panel label{display:block;font-size:clamp(18px,1.8vw,23px);font-weight:700;margin:0 0 7px}
+.field{width:100%;background:#210832;border:1px solid rgba(215,174,245,.08);color:#f2ddff;border-radius:15px;padding:15px 16px;outline:none;font-family:Montserrat,sans-serif;font-size:14px;margin-bottom:17px;min-width:0}
+.field:focus{border-color:#bb86ec}
+textarea.field{resize:vertical;min-height:210px}
+.field::placeholder{color:#c8add9}
+.submit-btn{border:0;border-radius:16px;background:linear-gradient(110deg,#9d4bff,#7d35ed);color:#f6e6ff;padding:13px 19px;font-weight:800;font-size:21px;cursor:pointer}
+.submit-btn:hover{filter:brightness(1.1)}
+.note{font-family:Montserrat,sans-serif;font-size:11px;line-height:1.45;color:#d5bce6;margin:0 0 16px}
+.status{font-family:Montserrat,sans-serif;font-size:13px;margin-top:12px;min-height:18px;color:#f0d7ff}
+.talent-section{display:block;min-height:760px}
+.talent-heading{max-width:740px;background:rgba(75,18,114,.75);border-radius:18px;padding:22px 28px;margin:22px 0 25px}
+.talent-heading h2{font-size:clamp(54px,8vw,100px);line-height:.8;margin:0 0 15px}
+.talent-heading p{font-size:clamp(18px,1.8vw,23px);line-height:1.2;font-weight:600;margin:0}
+.talent-form{display:grid;grid-template-columns:1fr 1.2fr .9fr;gap:28px;background:rgba(31,7,49,.8);padding:25px;border-radius:20px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check-option{display:flex;align-items:center;gap:10px;background:rgba(73,19,107,.65);padding:12px;border-radius:12px;font-size:19px;font-weight:600}
+.check-option input{width:20px;height:20px;accent-color:#a65aff;flex:none}
+.idea-section .form-intro h2{max-width:590px}
+.agenda{min-height:760px}
+.agenda-banner{background:rgba(73,19,112,.72);border-radius:22px;padding:28px 5%;margin:25px 0 26px;text-align:center}
+.agenda-banner h2{font-size:clamp(58px,11vw,145px);line-height:.85;margin:0;letter-spacing:-2px}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 5.5%}
+.month-button{border:0;text-align:left;cursor:pointer;background:rgba(93,49,145,.82);border-radius:20px;color:#f0d6ff;padding:15px 20px;min-height:76px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.month-button strong{font-size:clamp(22px,3vw,36px);line-height:1;font-weight:800}
+.month-button span{font-size:15px;font-weight:300;white-space:nowrap}
+.month-button:hover{background:rgba(126,65,185,.9)}
+.calendar-view{display:none;background:rgba(35,8,55,.88);border-radius:20px;padding:24px;margin-top:22px}
+.calendar-view.open{display:block}
+.calendar-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.calendar-top h3{font-size:clamp(28px,4vw,44px);margin:0}
+.calendar-top button{background:rgba(106,46,157,.8);border:0;color:white;border-radius:10px;padding:9px 14px;cursor:pointer}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.weekday,.day{padding:10px 4px;text-align:center;border-radius:9px}
+.weekday{font-weight:800;color:#d4a9ef}
+.day{background:rgba(81,34,117,.25);min-height:65px;font-size:18px;border:1px solid rgba(193,138,232,.15)}
+.day.empty{background:transparent}
+.day.has-event{outline:1px solid #c18ae8}
+.day small{display:block;font-family:Montserrat,sans-serif;font-size:9px;line-height:1.2;color:#f2dfff;margin-top:5px}
+.footer{text-align:center;padding:80px 20px 70px;min-height:350px}
+.footer h2{font-size:42px;margin:0 0 22px}
+.footer p{font-size:20px;margin:10px 0;color:#ddc4ec}
+.footer .copyright{margin-top:55px;font-size:17px}
+
+.day {
+  background: rgba(81,34,117,.25);
+  min-height: 65px;
+  font-size: 18px;
+  border: 1px solid rgba(193,138,232,.15);
+  border-radius: 9px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  cursor: pointer;
+}
+
+.day.empty {
+  background: transparent;
+}
+
+.day.has-event {
+  outline: 1px solid #c18ae8;
+}
+
+.day > span {
+  display: block;
+  width: 100%;
+}
+
+.day .day-event {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  font-family: Montserrat, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #f5dfff;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.event-dot {
+  display: block;
+  color: #b77aff;
+  font-size: 14px;
+  line-height: 1.3;
+  width: 10px;
+  text-align: center;
+}
+
+.day-event > span:last-child {
+  display: block;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+@media(max-width:900px){
+ .site-header{padding:14px 5%;min-height:68px}.brand{gap:10px}.brand span{display:none}
+ .menu-toggle{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(17,5,29,.97);padding:15px 5%;flex-wrap:wrap;justify-content:center}
+ .nav.open{display:flex}.nav a{font-size:19px}
+ section{padding:58px 5%;min-height:auto}
+ .hero{min-height:calc(100vh - 68px);grid-template-columns:1fr;gap:38px;padding-top:70px}
+ .hero-title{font-size:clamp(58px,14vw,110px);line-height:.9;letter-spacing:-.04em}
+ .hero-title .line-two{text-align:left;margin-left:10%;white-space:normal}
+ .handle{margin-left:10%}.hero-copy{margin:0 0 0 auto;max-width:420px}
+ .intro{grid-template-columns:1fr;gap:25px;min-height:0}
+ .intro-art{min-height:260px}.intro-giant{font-size:clamp(100px,25vw,190px)}
+ .intro-card{justify-self:stretch;max-width:none}
+ .team{padding-top:65px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .form-section{grid-template-columns:1fr;gap:30px}.form-panel{max-width:none}
+ .talent-form{grid-template-columns:1fr 1fr}.talent-form>div:last-child{grid-column:1/-1}
+ .month-grid{gap:10px}.month-button{padding:13px;min-height:68px}
+}
+@media(max-width:560px){
+ .brand strong{font-size:18px}
+ .hero{padding-top:56px;min-height:650px}
+ .hero-title{font-size:clamp(50px,13.5vw,76px);letter-spacing:-.055em}
+ .hero-title .line-two{margin-left:4%;white-space:nowrap;font-size:.93em}
+ .handle{font-size:14px;margin-left:5%}
+ .hero-copy{font-size:19px;max-width:290px;border-left:3px solid #C58AE8;padding-left:16px;}
+ .intro-art{min-height:205px}.intro-giant{font-size:26vw}
+ .intro-card{padding:22px 20px}.intro-card h2{font-size:49px;margin-bottom:20px}
+ .intro-card p{font-size:18px}
+ .team-heading{font-size:clamp(68px,18vw,100px);margin-bottom:40px}
+ .team-grid{gap:10px}.team-card{padding:13px 8px;min-height:105px;border-radius:14px}
+ .team-card h3{font-size:16px}.team-card p{font-size:16px}
+ .form-section{padding-top:48px;padding-bottom:55px}
+ .form-intro h2{font-size:clamp(52px,13vw,76px);line-height:.9;letter-spacing:-1px}
+ .form-intro p{font-size:19px}
+ .form-panel{padding:17px;border-radius:17px}
+ .field{padding:14px;font-size:13px}
+ .talent-heading{padding:18px;margin:20px 0}.talent-heading h2{font-size:clamp(48px,12vw,70px)}
+ .talent-form{grid-template-columns:1fr;padding:17px;gap:18px}.talent-form>div:last-child{grid-column:auto}
+ .check-grid{gap:8px}.check-option{font-size:16px;padding:10px}
+ .agenda-banner{padding:23px 12px}.agenda-banner h2{font-size:clamp(48px,12vw,76px)}
+ .month-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .month-button{min-height:65px;border-radius:14px;padding:11px}
+ .month-button strong{font-size:21px}.month-button span{font-size:12px}
+ .calendar-view{padding:12px}.calendar-grid{gap:3px}.weekday,.day{padding:7px 1px;font-size:14px}.day{min-height:55px}.day small{font-size:8px}
+ .calendar-top h3{font-size:25px}.calendar-top button{padding:8px;font-size:13px}
+ .footer{padding:65px 20px}.footer h2{font-size:34px}
+ .eventos-dia {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(81, 34, 117, .25);
+  border: 1px solid rgba(193, 138, 232, .3);
+  color: #f5dfff;
+}
+
+.eventos-dia h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.evento-detalhe {
+  padding: 12px 0;
+  border-top: 1px solid rgba(193, 138, 232, .2);
+}
+
+.evento-detalhe strong {
+  font-size: 15px;
+  color: #e7c1ff;
+}
+
+.evento-detalhe p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.day-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.event-dot {
+  color: #b77aff;
+  font-size: 13px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#inicio"><strong>GRÊMIO ESTUDANTIL</strong><span>JÚLIO PRESTES DE ALBUQUERQUE</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+  <nav class="nav" id="mainNav">
+    <a href="#quem-somos">Quem somos</a><a href="#escuta">Escuta</a><a href="#participacao">Participação</a><a href="#agenda">Agenda</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <h1 class="display-title hero-title">PÂNICOS <span class="line-two">EM AÇÃO</span></h1>
+    <p class="handle">@panicos.em.acao</p>
+  </div>
+  <p class="hero-copy">Um espaço de participação, diálogo e construção coletiva. Acreditamos que a educação se fortalece quando os estudantes têm voz, oportunidades e participação ativa na transformação do ambiente escolar.</p>
+</section>
+
+<section class="intro" id="quem-somos">
+  <div class="intro-art"><div class="intro-giant"><span>GRÊ</span><span>MIO</span></div></div>
+  <article class="intro-card">
+    <h2 class="display-title"><span class="soft">PÂNICOS</span><br>EM AÇÃO</h2>
+    <p>Entre cobranças, atividades e uma rotina escolar cada vez mais intensa, muitos estudantes vivem no limite. E, no Júlio Prestes, essa realidade não passa despercebida.</p>
+    <p>Estamos em pânico com tudo isso. Mas não queremos continuar assim.</p>
+    <p>É por isso que somos Pânicos em Ação: porque não basta reconhecer os problemas, precisamos nos movimentar para mudar o que estiver ao nosso alcance.</p>
+  </article>
+</section>
+
+<section class="team" id="equipe">
+  <h2 class="display-title team-heading">NOSSA<br><span class="soft">EQUIPE</span></h2>
+  <div class="team-grid">
+    <article class="team-card"><h3>COORDENAÇÃO</h3><p>YASMIM DOS SANTOS ARAÚJO</p><p>HELLEN B. DE FREITAS SILVA</p></article>
+    <article class="team-card"><h3>SUSTENTABILIDADE</h3><p>ANA RAPHAELA FERNANDES G.</p><p>VITÓRIA BARBARA DE OLIVEIRA</p></article>
+    <article class="team-card"><h3>EVENTOS</h3><p>RAPHAELLA DE OLIVEIRA ARAÚJO</p><p>MATHEUS DEL VECHIO</p></article>
+    <article class="team-card"><h3>CONVIVÊNCIA</h3><p>LUIS HENRIQUE DA S. SANCHES</p><p>MARIA EDUARDA F. MIRANDA</p></article>
+    <article class="team-card"><h3>COMUNITÁRIO</h3><p>GABRIELLE DA CONCEIÇÃO DE SOUZA</p><p>PEDRO SANTOS</p></article>
+    <article class="team-card"><h3>COMUNICAÇÃO</h3><p>ANA JHULIA DE LIMA CORREA</p><p>VAGO</p></article>
+    <article class="team-card"><h3>DESPORTIVA</h3><p>PABLO HENRIQUE CANDIDO DE O.</p><p>LUAN FELIPE DA SILVA PEPE</p></article>
+  </div>
+</section>
+
+<section class="form-section" id="escuta">
+  <div class="form-intro">
+    <span class="eyebrow">ACOLHIMENTO</span>
+    <h2 class="display-title">FORMULÁRIO<br><span class="soft">ANÔNIMO</span></h2>
+    <p>Um espaço seguro para compartilhar dificuldades, preocupações e situações que precisam de atenção. Seu relato será recebido sem identificação.<br>Nem sempre é fácil falar sobre aquilo que estamos passando. Este espaço foi criado para que você possa compartilhar suas dificuldades e ser ouvido com respeito.</p>
+  </div>
+  <form class="form-panel" id="formEscuta">
+    <label for="relato">O que você gostaria de compartilhar?</label>
+    <textarea class="field" id="relato" name="relato" placeholder="Escreva aqui seu relato.." required></textarea>
+    <p class="note">Este formulário não solicita seu nome, idade ou turma. Evite incluir informações que possam identificar você ou outras pessoas. Os relatos serão encaminhados para análise e acolhimento junto à psicóloga, conforme os procedimentos da escola.</p>
+    <button class="submit-btn" type="submit">ENVIAR RELATO →</button><p class="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="talent-section" id="participacao">
+  <span class="eyebrow">OPORTUNIDADES</span>
+  <div class="talent-heading">
+    <h2 class="display-title">BANCO DE<br><span class="soft">TALENTOS</span></h2>
+    <p>Toda pessoa tem algo a oferecer. Queremos descobrir os talentos, habilidades e interesses dos estudantes para formar equipes e desenvolver projetos dentro da escola.</p>
+  </div>
+  <form class="talent-form" id="formTalentos">
+    <div>
+      <label for="nome">Nome completo</label><input class="field" id="nome" name="nome" placeholder="Digite seu nome" required>
+      <label for="idade">Idade</label><input class="field" id="idade" name="idade" type="number" min="10" max="99" placeholder="Sua idade" required>
+      <label for="turma">Qual a sua sala?</label><input class="field" id="turma" name="turma" placeholder="Ex: 2 ano A" required>
+    </div>
+    <div>
+      <label>Em quais áreas você gostaria de participar?</label>
+      <div class="check-grid">
+        <label class="check-option"><input type="checkbox" name="areas" value="Teatro">Teatro</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Organização">Organização</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Cartazes">Cartazes</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Ajuda em projetos">Ajuda em projetos</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Decoração">Decoração</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Palestra">Palestra</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Mídia">Mídia</label>
+        <label class="check-option"><input type="checkbox" name="areas" value="Música">Música</label>
+      </div>
+    </div>
+    <div>
+      <label for="habilidade">Conte sobre suas habilidades (opcional)</label>
+      <textarea class="field" id="habilidade" name="habilidade" placeholder="O que você sabe fazer ou gostaria de aprender?"></textarea>
+      <button class="submit-btn" type="submit">FAZER PARTE →</button><p class="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
+<section class="form-section idea-section" id="ideias">
+  <div class="form-intro">
+    <span class="eyebrow">CONSTRUÇÃO COLETIVA</span>
+    <h2 class="display-title">CAIXA DE<br><span class="soft">IDEIAS</span></h2>
+    <p>Se você pudesse mudar ou acrescentar alguma coisa na escola, o que seria? Queremos ouvir suas ideias e analisar possibilidades de transformar sugestões em projetos reais.</p>
+  </div>
+  <form class="form-panel" id="formIdeias">
+    <label for="categoria">Qual é o assunto da sua ideia?</label>
+    <select class="field" id="categoria" name="categoria" required>
+      <option value="">Selecione uma categoria</option>
+      <option>Estrutura e espaços</option><option>Eventos e atividades</option><option>Esporte e lazer</option><option>Convivência</option><option>Ensino e aprendizagem</option><option>Outro</option>
+    </select>
+    <label for="ideia">Qual a sua sugestão?</label>
+    <textarea class="field" id="ideia" name="ideia" placeholder="Descreva sua ideia ou projeto..." required></textarea>
+    <button class="submit-btn" type="submit">ENVIAR MINHA IDEIA →</button><p class="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="agenda" id="agenda">
+  <span class="eyebrow">VISÃO ANUAL</span>
+  <div class="agenda-banner"><h2 class="display-title">AGENDA <span class="soft">2027</span></h2></div>
+  <div class="month-grid" id="monthGrid"></div>
+  <div class="calendar-view" id="calendarView">
+    <div class="calendar-top"><button type="button" id="prevMonth">← Anterior</button><h3 id="calendarTitle">JANEIRO 2027</h3><button type="button" id="nextMonth">Próximo →</button></div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <p class="note" style="margin-top:15px">Os eventos serão exibidos aqui quando forem cadastrados na agenda.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <h2>PÂNICOS EM AÇÃO</h2>
+  <p>Grêmio Estudantil</p>
+  <p>Escola Estadual Júlio Prestes de Albuquerque</p>
+  <p>A participação dos estudantes também transforma a<br>educação.</p>
+  <p class="copyright">© 2027 - Pânicos em Ação. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz9-cRExdSUYiv2HVWltWKiq73RJVeXkOVcEogoa4lIoyWfPMpNcsNnY4HWNGy5v9mW/exec";
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => mainNav.classList.remove("open")));
+
+async function enviarFormulario(form, tipo, montarDados) {
+  const status = form.querySelector(".status");
+  const botao = form.querySelector('button[type="submit"]');
+  status.textContent = "Enviando...";
+  botao.disabled = true;
+  try {
+    const dados = montarDados(new FormData(form));
+    dados.append("tipo", tipo);
+    await fetch(WEB_APP_URL, { method:"POST", body:dados, mode:"no-cors" });
+    status.textContent = "Solicitação enviada. Obrigado por participar!";
+    form.reset();
+  } catch (erro) {
+    status.textContent = "Não foi possível enviar agora. Tente novamente.";
+  } finally {
+    botao.disabled = false;
+  }
+}
+document.getElementById("formEscuta").addEventListener("submit", e => {
+  e.preventDefault();
+  enviarFormulario(e.currentTarget, "escuta", fd => new URLSearchParams({relato:fd.get("relato")}));
+});
+document.getElementById("formTalentos").addEventListener("submit", e => {
+  e.preventDefault();
+  enviarFormulario(e.currentTarget, "talentos", fd => {
+    const dados = new URLSearchParams();
+    dados.append("nome", fd.get("nome")); dados.append("idade", fd.get("idade"));
+    dados.append("turma", fd.get("turma")); dados.append("habilidade", fd.get("habilidade") || "");
+    fd.getAll("areas").forEach(area => dados.append("areas", area));
+    return dados;
+  });
+});
+document.getElementById("formIdeias").addEventListener("submit", e => {
+  e.preventDefault();
+  enviarFormulario(e.currentTarget, "ideias", fd => new URLSearchParams({categoria:fd.get("categoria"),ideia:fd.get("ideia")}));
+});
+
+
+const meses = ["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];
+
+let mesAtual = 0;
+let eventosAgenda = [];
+
+const monthGrid = document.getElementById("monthGrid");
+const calendarView = document.getElementById("calendarView");
+const calendarNote = calendarView.querySelector(".note");
+
+meses.forEach((mes, index) => {
+  const button = document.createElement("button");
+  button.className = "month-button";
+  button.type = "button";
+  button.innerHTML = `<strong>${mes}</strong><span>Ver mês ›</span>`;
+  button.addEventListener("click", () => abrirMes(index));
+  monthGrid.appendChild(button);
+});
+
+
+function carregarEventosAgenda() {
+  calendarNote.textContent = "Carregando eventos...";
+
+  window.receberEventosAgenda = function(dados) {
+    eventosAgenda = dados.eventos || [];
+
+    calendarNote.textContent = eventosAgenda.length
+      ? "Eventos carregados da agenda."
+      : "Ainda não há eventos cadastrados.";
+
+    if (calendarView.classList.contains("open")) {
+      desenharCalendario();
+    }
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    "https://script.google.com/macros/s/AKfycbz9-cRExdSUYiv2HVWltWKiq73RJVeXkOVcEogoa4lIoyWfPMpNcsNnY4HWNGy5v9mW/exec?callback=receberEventosAgenda";
+
+  script.onerror = function() {
+    calendarNote.textContent =
+      "Não foi possível carregar os eventos.";
+  };
+
+  document.head.appendChild(script);
+}
+
+  const scriptAgenda = document.createElement("script");
+  scriptAgenda.src = WEB_APP_URL + "?callback=receberEventosAgenda&t=" + Date.now();
+
+  scriptAgenda.onerror = function() {
+    calendarNote.textContent = "Não foi possível carregar os eventos. Tente novamente mais tarde.";
+    scriptAgenda.remove();
+  };
+
+  document.body.appendChild(scriptAgenda);
+
+function abrirMes(index) {
+  mesAtual = index;
+  desenharCalendario();
+  calendarView.classList.add("open");
+  calendarView.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+function normalizarData(data) {
+  const valor = String(data).trim();
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+    return valor;
+  }
+
+  const brasileira = valor.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+  if (brasileira) {
+    return `${brasileira[3]}-${brasileira[2]}-${brasileira[1]}`;
+  }
+
+  const dataConvertida = new Date(valor);
+
+  if (!isNaN(dataConvertida.getTime())) {
+    const ano = dataConvertida.getFullYear();
+    const mes = String(dataConvertida.getMonth() + 1).padStart(2, "0");
+    const dia = String(dataConvertida.getDate()).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
+  }
+
+  return "";
+}
+
+function desenharCalendario() {
+  document.getElementById("calendarTitle").textContent =
+    `${meses[mesAtual]} 2027`;
+
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+  let painel = document.getElementById("eventosDia");
+
+if (!painel) {
+  painel = document.createElement("div");
+  painel.id = "eventosDia";
+  painel.className = "eventos-dia";
+  grid.insertAdjacentElement("afterend", painel);
+}
+
+painel.hidden = true;
+
+  ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"].forEach(dia => {
+    const el = document.createElement("div");
+    el.className = "weekday";
+    el.textContent = dia;
+    grid.appendChild(el);
+  });
+
+  const primeiroDia = new Date(2027, mesAtual, 1).getDay();
+  const totalDias = new Date(2027, mesAtual + 1, 0).getDate();
+
+  for (let i = 0; i < primeiroDia; i++) {
+    const vazio = document.createElement("div");
+    vazio.className = "day empty";
+    grid.appendChild(vazio);
+  }
+
+  for (let dia = 1; dia <= totalDias; dia++) {
+    const el = document.createElement("div");
+    el.className = "day";
+
+    const numero = document.createElement("span");
+    numero.textContent = dia;
+    el.appendChild(numero);
+
+    const dataAtual =
+      `2027-${String(mesAtual + 1).padStart(2,"0")}-${String(dia).padStart(2,"0")}`;
+
+    const eventosDoDia = eventosAgenda.filter(evento => {
+  console.log("Data recebida:", evento.data);
+  console.log("Data normalizada:", normalizarData(evento.data));
+  console.log("Data do calendário:", dataAtual);
+
+  return normalizarData(evento.data) === dataAtual;
+});
+    eventosDoDia.forEach(evento => {
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "day-event";
+
+  const ponto = document.createElement("span");
+  ponto.className = "event-dot";
+  ponto.textContent = "•";
+
+  const nome = document.createElement("span");
+  nome.textContent = evento.evento;
+
+  etiqueta.appendChild(ponto);
+  etiqueta.appendChild(nome);
+
+  etiqueta.title = evento.descricao || evento.evento;
+
+  el.appendChild(etiqueta);
+  el.classList.add("has-event");
+});
+el.addEventListener("click", () => {
+  painel.hidden = false;
+  painel.innerHTML = "";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent =
+    `${String(dia).padStart(2, "0")}/${String(mesAtual + 1).padStart(2, "0")}/2027`;
+
+  painel.appendChild(titulo);
+
+  if (eventosDoDia.length === 0) {
+    const mensagem = document.createElement("p");
+    mensagem.textContent = "Nenhum evento cadastrado para este dia.";
+    painel.appendChild(mensagem);
+    return;
+  }
+
+  eventosDoDia.forEach(evento => {
+    const item = document.createElement("div");
+    item.className = "evento-detalhe";
+
+    const nome = document.createElement("strong");
+    nome.textContent = evento.evento;
+    item.appendChild(nome);
+
+    const descricao = document.createElement("p");
+    descricao.textContent =
+      evento.descricao || "Sem descrição adicional.";
+    item.appendChild(descricao);
+
+    painel.appendChild(item);
+  });
+
+  painel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+    grid.appendChild(el);
+  }
+}
+
+document.getElementById("prevMonth").addEventListener("click", () => {
+  abrirMes((mesAtual + 11) % 12);
+});
+
+document.getElementById("nextMonth").addEventListener("click", () => {
+  abrirMes((mesAtual + 1) % 12);
+});
+
+carregarEventosAgenda();
+
+</script>
+</body>
+</html>

@@ -192,75 +192,194 @@ textarea.field{resize:vertical;min-height:210px}
  .talent-form{grid-template-columns:1fr 1fr}.talent-form>div:last-child{grid-column:1/-1}
  .month-grid{gap:10px}.month-button{padding:13px;min-height:68px}
 }
+
 @media(max-width:560px){
- .brand strong{font-size:18px}
- .hero{padding-top:56px;min-height:650px}
- .hero-title{font-size:clamp(50px,13.5vw,76px);letter-spacing:-.055em}
- .hero-title .line-two{margin-left:4%;white-space:nowrap;font-size:.93em}
- .handle{font-size:14px;margin-left:5%}
- .hero-copy{font-size:19px;max-width:290px;border-left:3px solid #C58AE8;padding-left:16px;}
- .intro-art{min-height:205px}.intro-giant{font-size:26vw}
- .intro-card{padding:22px 20px}.intro-card h2{font-size:49px;margin-bottom:20px}
+
+ .brand{
+   gap:6px;
+   flex-wrap:wrap;
+   white-space:normal;
+ }
+
+ .brand strong{
+   font-size:16px;
+ }
+
+ .brand span{
+   display:block;
+   font-size:12px;
+   line-height:1.2;
+ }
+
+ .site-header{
+   padding:12px 5%;
+   gap:8px;
+ }
+
+ .hero{
+   min-height:calc(100svh - 68px);
+   padding:45px 5% 45px;
+   grid-template-columns:1fr;
+   gap:32px;
+   align-content:center;
+ }
+
+ .hero > div{
+   width:100%;
+   min-width:0;
+ }
+
+ .hero-title{
+   font-size:clamp(48px, 12.5vw, 66px);
+   line-height:.96;
+   letter-spacing:-.045em;
+   width:100%;
+   overflow:visible;
+ }
+
+ .hero-title .line-two{
+   display:block;
+   text-align:right;
+   margin-left:0;
+   white-space:nowrap;
+   font-size:.91em;
+ }
+
+ .handle{
+   font-size:clamp(14px,3.8vw,17px);
+   margin:13px 0 0 0;
+   text-align:right;
+ }
+
+ .hero-copy{
+   font-size:20px;
+   line-height:1.3;
+   max-width:100%;
+   margin:0;
+   padding-left:14px;
+ }
+
+ .intro-art{min-height:205px}
+ .intro-giant{font-size:26vw}
+ .intro-card{padding:22px 20px}
+ .intro-card h2{font-size:49px;margin-bottom:20px}
  .intro-card p{font-size:18px}
- .team-heading{font-size:clamp(68px,18vw,100px);margin-bottom:40px}
- .team-grid{gap:10px}.team-card{padding:13px 8px;min-height:105px;border-radius:14px}
- .team-card h3{font-size:16px}.team-card p{font-size:16px}
- .form-section{padding-top:48px;padding-bottom:55px}
- .form-intro h2{font-size:clamp(52px,13vw,76px);line-height:.9;letter-spacing:-1px}
+
+ .team-heading{
+   font-size:clamp(68px,18vw,100px);
+   margin-bottom:40px;
+ }
+
+ .team-grid{gap:10px}
+ .team-card{
+   padding:13px 8px;
+   min-height:105px;
+   border-radius:14px;
+ }
+ .team-card h3{font-size:16px}
+ .team-card p{font-size:16px}
+
+ .form-section{
+   padding-top:48px;
+   padding-bottom:55px;
+ }
+ .form-intro h2{
+   font-size:clamp(52px,13vw,76px);
+   line-height:.9;
+   letter-spacing:-1px;
+ }
  .form-intro p{font-size:19px}
- .form-panel{padding:17px;border-radius:17px}
+ .form-panel{
+   padding:17px;
+   border-radius:17px;
+ }
  .field{padding:14px;font-size:13px}
- .talent-heading{padding:18px;margin:20px 0}.talent-heading h2{font-size:clamp(48px,12vw,70px)}
- .talent-form{grid-template-columns:1fr;padding:17px;gap:18px}.talent-form>div:last-child{grid-column:auto}
- .check-grid{gap:8px}.check-option{font-size:16px;padding:10px}
- .agenda-banner{padding:23px 12px}.agenda-banner h2{font-size:clamp(48px,12vw,76px)}
- .month-grid{grid-template-columns:1fr 1fr;gap:9px}
- .month-button{min-height:65px;border-radius:14px;padding:11px}
- .month-button strong{font-size:21px}.month-button span{font-size:12px}
- .calendar-view{padding:12px}.calendar-grid{gap:3px}.weekday,.day{padding:7px 1px;font-size:14px}.day{min-height:55px}.day small{font-size:8px}
- .calendar-top h3{font-size:25px}.calendar-top button{padding:8px;font-size:13px}
- .footer{padding:65px 20px}.footer h2{font-size:34px}
- .eventos-dia {
-  margin-top: 18px;
-  padding: 18px;
-  border-radius: 12px;
-  background: rgba(81, 34, 117, .25);
-  border: 1px solid rgba(193, 138, 232, .3);
-  color: #f5dfff;
-}
 
-.eventos-dia h3 {
-  margin: 0 0 14px;
-  font-size: 18px;
-}
+ .talent-heading{
+   padding:18px;
+   margin:20px 0;
+ }
+ .talent-heading h2{
+   font-size:clamp(48px,12vw,70px);
+ }
+ .talent-form{
+   grid-template-columns:1fr;
+   padding:17px;
+   gap:18px;
+ }
+ .talent-form>div:last-child{grid-column:auto}
+ .check-grid{gap:8px}
+ .check-option{font-size:16px;padding:10px}
 
-.evento-detalhe {
-  padding: 12px 0;
-  border-top: 1px solid rgba(193, 138, 232, .2);
-}
+ .agenda-banner{padding:23px 12px}
+ .agenda-banner h2{
+   font-size:clamp(48px,12vw,76px);
+ }
+ .month-grid{
+   grid-template-columns:1fr 1fr;
+   gap:9px;
+ }
+ .month-button{
+   min-height:65px;
+   border-radius:14px;
+   padding:11px;
+ }
+ .month-button strong{font-size:21px}
+ .month-button span{font-size:12px}
 
-.evento-detalhe strong {
-  font-size: 15px;
-  color: #e7c1ff;
-}
+ .calendar-view{padding:12px}
+ .calendar-grid{gap:3px}
+ .weekday,.day{padding:7px 1px;font-size:14px}
+ .day{min-height:55px}
+ .day small{font-size:8px}
+ .calendar-top h3{font-size:25px}
+ .calendar-top button{padding:8px;font-size:13px}
 
-.evento-detalhe p {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.day-event {
-  display: flex;
-  align-items: flex-start;
-  gap: 5px;
-}
+ .eventos-dia{
+   margin-top:18px;
+   padding:18px;
+   border-radius:12px;
+   background:rgba(81,34,117,.25);
+   border:1px solid rgba(193,138,232,.3);
+   color:#f5dfff;
+ }
 
-.event-dot {
-  color: #b77aff;
-  font-size: 13px;
-  line-height: 1.3;
-  flex-shrink: 0;
-}
+ .eventos-dia h3{
+   margin:0 0 14px;
+   font-size:18px;
+ }
+
+ .evento-detalhe{
+   padding:12px 0;
+   border-top:1px solid rgba(193,138,232,.2);
+ }
+
+ .evento-detalhe strong{
+   font-size:15px;
+   color:#e7c1ff;
+ }
+
+ .evento-detalhe p{
+   margin:6px 0 0;
+   font-size:13px;
+   line-height:1.5;
+ }
+
+ .day-event{
+   display:flex;
+   align-items:flex-start;
+   gap:5px;
+ }
+
+ .event-dot{
+   color:#b77aff;
+   font-size:13px;
+   line-height:1.3;
+   flex-shrink:0;
+ }
+
+ .footer{padding:65px 20px}
+ .footer h2{font-size:34px}
 }
 </style>
 </head>
